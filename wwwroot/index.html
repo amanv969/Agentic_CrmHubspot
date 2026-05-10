@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>HubSpot OAuth App</title>
+    <style>
+        body {
+            /*font-family: Arial;*/
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px 0;
+            background-color: #da9341;
+            border: none;
+            border-radius: 5px;
+            color: white;
+        }
+
+            button:hover {
+                background-color: #149ecb;
+            }
+
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+        }
+
+        .add-btn {
+            background-color: #fff;
+            /*#da9341*/
+            border: none;
+            font-size: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+            color: black;
+        }
+
+        .chat-input {
+            width: calc(99% - 97px);
+            /* padding: 10px; */
+            border: 1px solid #f3cdcd;
+            border-radius: 10px;
+            height: 47px;
+            border: none;
+            outline: none;
+            margin-top: -13px;
+            margin-left: -9px;
+        }
+
+        .fixed-footer {
+            position: fixed;
+            bottom: 0;
+            left: 18%;
+            width: 60%;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 21px !important;
+        }
+
+        .btn-send {
+            width: 100px;
+            padding: 10px;
+            background-color: #da9341;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            height: 43px;
+        }
+
+            .btn-send:hover {
+                background-color: #149ecb;
+            }
+
+        .chat-container {
+            margin-top: 110px;
+            width: 80%;
+            margin: auto;
+            background: white;
+            /* background: #E5EAEF;*/
+            border-radius: 5px;
+            /* padding-top: 22px; */
+            /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); */
+        }
+
+        .chat {
+            max-width: 80%;
+            margin: auto;
+            padding: 20px;
+            height: 28rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: red;
+        }
+
+            /* Handle on hover */
+            ::-webkit-scrollbar-thumb:hover {
+                background: #b30000;
+            }
+
+        .message {
+            max-width: 70%;
+            margin: 10px 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.4;
+        }
+
+        .user {
+            justify-content: flex-end;
+            background: #0078d7;
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 0;
+            width: fit-content;
+        }
+
+        .bot {
+            justify-content: flex-start;
+            background: #f2f9ff;
+            color: #333;
+            margin-right: auto;
+            border-bottom-left-radius: 0;
+        }
+
+        .bubble {
+            padding: 12px 15px;
+            border-radius: 15px;
+            /*max-width: 70%;*/
+            line-height: 1.5;
+        }
+
+        .user-bubble {
+            /*background: #8c8ec5;*/
+            color: white;
+        }
+
+        .bot-bubble {
+            /*background: #f1f1f1;*/
+            color: black;
+        }
+
+            /* Markdown styling */
+            .bot-bubble h1, h2, h3 {
+                margin: 10px 0;
+            }
+
+            .bot-bubble table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            .bot-bubble th, .bot-bubble td {
+                border: 1px solid #ccc;
+                padding: 6px;
+            }
+
+            .bot-bubble pre {
+                background: #1e1e1e;
+                color: #fff;
+                padding: 10px;
+                border-radius: 8px;
+                overflow-x: auto;
+            }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+   
+</head>
+<body>
+
+    <h2>HubSpot AI Agent</h2>
+
+    <!-- Step 1 -->
+    <button id="btnconnect" onclick="login()">Connect HubSpot Account</button>
+    <button id="btnHelp" onclick="showHelp()"> Read Use of AI Assistant</button>
+    <button id="btnAI" onclick="showAI()">AI for HubSpot</button>
+    <pre id="tokenBox"><strong>Note:</strong>First Connect Your Hubspot account on click "Connect to Hubspot", Then after click on 'Hubspot Ai' and start your operation. </pre>
+    <!-- Step 2
+    <h3>Access Token</h3>
+    <pre id="tokenBox">No token yet</pre>-->
+    <!-- Step 3
+    <button onclick="getContacts()">Get Contacts</button>-->
+    <!--Step 4 Ai Agent Call-->
+    <div id="AiAgentdiv" style="display:none">
+        <h3>Contacts Response</h3>
+        <div class="chat-container">
+            <div id="contactsBox" class="chat"></div>
+        </div>
+        <div id="divfooter" class=" row divinput fixed-footer" runat="server">
+            <button class="add-btn" title="Upload resume" onclick="triggerFileUpload()">+</button>
+            <input type="file" id="fileUpload" accept=".pdf, .docx" onchange="uploadResume()" hidden />
+            <!--<button onclick="">Upload Resume</button>-->
+
+            <input type="text" id="msg" Class="chat-input" placeholder="Ask about Hubspot..." />
+            <button class="btn-send" onclick="getContactsAI()">Ask</button>
+
+        </div>
+    </div>
+
+
+
+
+    <script>
+        let accessToken = "";
+        async function showAI() {
+            document.getElementById("AiAgentdiv").style.display = "block";
+            document.getElementById("btnAI").style.display = "none";
+            document.getElementById("tokenBox").style.display = "none";
+        }
+        async function showHelp() {
+            window.location.href = 'https://agniai.runasp.net/AICrm_DemoHelp.html';
+        }
+        async function login() {
+            const username = "aman";
+            //    document.getElementById("email").value;
+            const password = "aman@123";
+            //    document.getElementById("password").value;https://localhost:7166/api/hubspot/login
+
+            const response = await fetch("api/hubspot/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+            console.log(data);
+
+            if (response.ok) {
+                localStorage.setItem("userId", data.userId);
+                console.log(data.userId);
+                localStorage.setItem("Token", data.token);
+                //document.getElementById("tokenBox").innerText = "✅ Login Success";
+
+                connectHubSpot();
+                //document.getElementById("tokenBox").style.visibility = false;
+            } else {
+                //document.getElementById("tokenBox").innerText = "❌ Invalid login";
+                //https://localhost:7166/api/hubspot/connect?userId=${userid}&token=${token}`
+            }
+        }
+
+        function connectHubSpot() {
+            const userid = localStorage.getItem("userId");
+            const token = localStorage.getItem("Token");
+            console.log(userid);
+            console.log(token);
+            window.location.href =
+                `https://agniai.runasp.net/api/hubspot/connect?userId=${userid}&token=${token}`;
+
+
+        }
+
+        // Read token from URL after redirect https://agniai.runasp.net/api/hubspot/connect ";`https://agniai.runasp.net/api/hubspot/connect?userId=${userid}&token=${token}`;
+        function readTokenFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            accessToken = params.get("access_token");
+
+            if (accessToken) {
+                document.getElementById("tokenBox").innerText = accessToken;
+            }
+        }
+
+        //async function getContacts() {
+        //    //readTokenFromUrl();
+        //    //if (!accessToken) {
+        //    //    alert("No access token found!");
+        //    //    return;
+        //    //}
+        //    //const token = localStorage.getItem("userId");
+        //    //const res = await fetch(`https://localhost:7166/api/hubspot/contacts?accessToken=${accessToken}`);
+        //    const res = await fetch("https://localhost:7166/api/hubspot/contacts", {
+        //        method: "POST",
+        //        headers: {
+        //            "Content-Type": "application/json"
+        //        },
+        //        body: JSON.stringify({
+        //            userId: localStorage.getItem("userId")
+        //        })
+        //    });
+        //    const data = await res.json();
+        //    //console.log(data);
+        //    let html = "<table border='1'><tr><th>Name</th><th>Email</th></tr>";
+
+        //    data.results.forEach(c => {
+        //        const name = c.properties.firstname + " " + c.properties.lastname;
+
+        //        const email = c.properties.email;
+
+        //        html += `<tr><td>${name}</td><td>${email}</td></tr>`;
+        //    });
+
+        //    html += "</table>";
+        //    document.getElementById("contactsBox").innerText = JSON.stringify(data, null, 2);
+
+
+        //}
+
+        //call Ai Agent
+        async function getContactsAI() {
+
+            const message = document.getElementById("msg").value;
+            const chatDiv = document.getElementById("contactsBox");
+            const token = localStorage.getItem("Token");
+            const userid = localStorage.getItem("userId");
+            //console.log(token);
+            //console.log(userid);
+            // User message
+            chatDiv.insertAdjacentHTML("beforeend", `
+                <div class="message user">
+                    <div class="bubble user-bubble">${message}</div>
+                </div>
+            `);
+            // AI placeholder
+            const aiId = "ai-" + Date.now();
+
+            chatDiv.insertAdjacentHTML("beforeend", `<div class="message bot">
+            <div class="bubble bot-bubble" id="${aiId}"></div>
+             </div>`);
+
+            const aiDiv = document.getElementById(aiId);
+
+            let fullText = ""; // 🔥 store full response  https://localhost:7166/api/chat/stream
+            //console.log(userid);
+            const response = await fetch("api/chat/stream", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token,
+
+                },
+                body: JSON.stringify({
+                    message
+                })
+
+            });
+            console.log(token);
+
+            console.log(userid);
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value);
+                fullText += chunk;
+
+                aiDiv.innerText = fullText; // typing effect (RAW)"userId": userid
+                requestAnimationFrame(() => {
+                    chatDiv.scrollTop = chatDiv.scrollHeight;
+                });
+            }
+
+            // 🔥 FINAL BEAUTIFY (IMPORTANT)
+            aiDiv.innerHTML = renderMarkdown(fullText);
+
+            document.getElementById("msg").value = "";
+
+        }
+
+        //upload resume start from here
+        function triggerFileUpload() {
+            document.getElementById("fileUpload").click();
+        }
+
+        async function uploadResume() {
+            //const message = document.getElementById("msg").value;
+            const chatDiv = document.getElementById("contactsBox");
+            const fileinput = document.getElementById("fileUpload");
+            const formdata = new FormData();
+            const token = localStorage.getItem("Token");
+            const userid = localStorage.getItem("userId");
+            //console.log(token);
+            console.log(userid);
+            // User message
+            const message = 'Upload resume and create new contact.';
+            chatDiv.insertAdjacentHTML("beforeend",`<div class="message user">
+             <div class="bubble user-bubble">${message}</div>
+             </div>`);
+
+            // AI placeholder
+            const aiId = "ai-" + Date.now();
+
+            chatDiv.insertAdjacentHTML("beforeend",` <div class="message bot">
+              <div class="bubble bot-bubble" id="${aiId}"></div>
+               </div>`);
+
+            const aiDiv = document.getElementById(aiId);
+
+            let fullText = ""; // 🔥 store full response
+            let lastFileName = "";
+            const file = fileinput.files[0];
+            if (!file) {
+                alert("Please select a file");
+                return;
+            }
+
+            // 🔥 auto rename
+            const uniqueFileName = Date.now() + "_" + file.name;
+            const renamedFile = new File([file], uniqueFileName, {
+                type: file.type
+            });
+
+            formdata.append("file", renamedFile);
+            //formdata.append("file", fileinput.files[0]);
+            console.log(token);
+            //var token = localstorage.getItem("Token");https://agniai.runasp.net;//https://localhost:7166/
+            const response = await fetch("api/chat/upload", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                },
+                body: formdata
+
+            });
+            // console.log(token);
+            //console.log(userid);
+            //const result = await response.json();
+
+            //document.getElementById("output").innerText =
+            //fullText += JSON.stringify(result, null, 2);
+            //aiDiv.innerText = fullText;
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value);
+                fullText += chunk;
+
+                aiDiv.innerText = fullText; // typing effect (RAW)"userId": userid
+                aiDiv.style.color = "Black";
+                aiDiv.style.fontSize = "14px";
+                aiDiv.style.background = "#f2f9ff";
+
+                requestAnimationFrame(() => {
+                    chatDiv.scrollTop = chatDiv.scrollHeight;
+                });
+            }
+            //chatDiv.scrollTop = chatDiv.scrollHeight;
+            // 🔥 FINAL BEAUTIFY (IMPORTANT)
+            aiDiv.innerHTML = renderMarkdown(fullText);
+            fileinput.value = null; // reset file input
+            document.getElementById("msg").value = "";
+
+        }
+
+    </script>
+    <script>
+        function renderMarkdown(text) {
+            return marked.parse(text);
+        }
+    </script>
+
+</body>
+</html>

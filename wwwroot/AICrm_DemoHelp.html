@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI CRM Automation Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .hero h1 {
+                font-size: 42px;
+                margin-bottom: 15px;
+                color: #111827;
+            }
+
+            .hero p {
+                font-size: 18px;
+                color: #4b5563;
+                max-width: 800px;
+                margin: 0 auto 25px;
+            }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #da9341;
+            /*#2563eb;*/
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+            .card h3 {
+                margin-bottom: 10px;
+                color: #1d4ed8;
+                font-size: 20px;
+            }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .flow {
+            background: #f9fafb;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: monospace;
+            white-space: pre-line;
+        }
+
+        .highlight {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="hero">
+            <h1>AI-Powered HubSpot CRM Automation</h1>
+            <p>
+                A smart CRM assistant that automates contact creation, resume parsing,
+                file association, and lead management directly inside HubSpot using AI.
+            </p>
+            <a href="#demo" class="btn">View Demo Flow</a>
+            <a href="index.html" class="btn">Back To Demo</a></br> </br>
+            <a href="https://www.loom.com/share/cda11bbb074b466b8969bbf02a962235" class="btn">Watch Demo Vedio</a>
+            <!--<button onclick="Back()" class="btn">Back</button>-->
+        </div>
+        
+        <div class="section">
+            <h2>What This Solution Does</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>AI Get Contact Details</h3>
+                    <p>Get HubSpot contacts using simple chat commands instead of manual entry either you get all contact or any particular contact.</p>
+                </div>
+                <div class="card">
+                    <h3>AI Contact Creation</h3>
+                    <p>Create HubSpot contacts using simple chat commands instead of manual entry.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Resume Upload</h3>
+                    <p>Upload resumes and let AI automatically extract contact details.</p>
+                </div>
+
+                <div class="card">
+                    <h3>File Association</h3>
+                    <p>Upload and associate files directly with HubSpot contacts automatically.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Contact Updates</h3>
+                    <p>Update existing contact records using AI-driven workflows.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="demo">
+            <h2>Live Demo Example</h2>
+            <div class="highlight">
+                <strong>User Action:</strong><br><br>
+                Upload Candidate Resume OR Type:<br><br>
+                <em>"Create contact for Aman Verma,aman@gmail.com,7541056845,AgniSoft"</em><br><br>
+                <em>"Update contact for aman@gmail.com Startdate='2026-04-28' Enddate='2027-05-31'"</em><br><br>
+                <em>"show me details of aman@gmail.com"</em><br><br>
+                <em>"show me all contacts"</em>
+            </div>
+
+            <br>
+
+            <div class="flow">
+                Upload Resume
+                ↓
+                AI Reads Resume
+                ↓
+                Extracts Name, Email, Phone, Company
+                ↓
+                Creates Contact Automatically in HubSpot
+                ↓
+                Saves Time + No Manual Work
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Business Benefits</h2>
+            <ul>
+                <li>Reduces manual CRM work</li>
+                <li>Saves recruitment team time</li>
+                <li>Improves lead management speed</li>
+                <li>Reduces human errors in contact creation</li>
+                <li>Scalable for agencies, recruiters, and sales teams</li>
+                <li>Built for multi-user SaaS architecture</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Technology Stack</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Backend</h3>
+                    <p>ASP.NET Core Web API + SQL Server</p>
+                </div>
+
+                <div class="card">
+                    <h3>AI Layer</h3>
+                    <p>OpenAI + Semantic Kernel + Function Calling</p>
+                </div>
+
+                <div class="card">
+                    <h3>CRM</h3>
+                    <p>HubSpot API + OAuth + Contact Management</p>
+                </div>
+
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <p>HTML / JavaScript / React Ready</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Final Pitch</h2>
+            <p>
+                This is not just API integration — it is a real AI Agent for CRM automation.
+                Businesses can directly use it to save time, increase productivity,
+                and improve sales operations.
+            </p>
+        </div>
+
+        <div class="footer">
+            Ready for Client Demo Presentation
+        </div>
+
+    </div>
+
+    <script>
+        
+        async function Back() {
+            window.location.href = 'https://agniai.runasp.net';
+        }
+    </script>
+</body>
+</html>
